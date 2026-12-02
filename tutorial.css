@@ -1,0 +1,53 @@
+.tutorial-jump {
+  display: inline-flex; align-items: center; gap: 6px; margin-left: auto;
+  padding: 7px 0 7px 10px; color: #526767; font-size: 13px; text-decoration: none;
+}
+.tutorial-jump .icon { width: 14px; height: 14px; }
+.tutorial-jump:hover { color: var(--accent); }
+.tutorial {
+  display: grid; grid-template-columns: minmax(218px, .36fr) minmax(0, 1fr);
+  gap: clamp(26px, 4.5vw, 70px); align-items: start;
+  margin-top: 12px; padding: clamp(28px, 4vw, 52px) 0 clamp(34px, 6vw, 80px);
+  border-top: 1px solid var(--edge); scroll-margin-top: 12px;
+}
+.tutorial-index h2 {
+  margin: 0 0 24px; color: var(--ink); font-size: clamp(22px, 2.1vw, 29px);
+  line-height: 1.2; letter-spacing: -.035em; font-weight: 680;
+}
+.tutorial-choices { display: grid; gap: 5px; }
+.tutorial-choices button {
+  display: grid; grid-template-columns: 23px auto 1fr; align-items: center; gap: 10px;
+  min-height: 48px; padding: 9px 12px; border: 1px solid transparent; border-radius: 12px;
+  background: transparent; color: #495e62; text-align: left;
+}
+.tutorial-choices button:hover { background: #eaf0f0; }
+.tutorial-choices button[aria-selected="true"] {
+  background: #e2eeeb; border-color: #cddfda; color: #154f46;
+}
+.tutorial-choices .icon { width: 21px; height: 21px; stroke-width: 1.5; }
+.lesson-name { font-size: 15px; font-weight: 650; letter-spacing: -.015em; white-space: nowrap; }
+.lesson-action { justify-self: end; font-size: 12px; color: #586b6c; white-space: nowrap; }
+.tutorial-choices [aria-selected="true"] .lesson-action { color: #38665b; }
+.tutorial-player { min-width: 0; }
+.tutorial-player figure { margin: 0; }
+.tutorial-player video {
+  display: block; width: 100%; aspect-ratio: 1.62; object-fit: contain;
+  background: #eef3f4; border: 1px solid #d5e1e3; border-radius: 18px;
+}
+.tutorial-player figcaption {
+  padding: 11px 2px 0; color: #495e62; font-size: 13px; line-height: 1.7;
+}
+.lesson-error { margin-top: 8px; font-size: 13px; }
+.lesson-error a { color: var(--accent); }
+@media (max-width: 760px) {
+  .tutorial { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 14px; margin-top: 5px; }
+  .tutorial:target { min-height: calc(100svh - 12px); }
+  .tutorial-index h2 { margin-bottom: 14px; }
+  .tutorial-choices { grid-template-columns: repeat(4, auto); gap: 3px; }
+  .tutorial-choices button {
+    display: flex; justify-content: center; min-height: 41px; padding: 5px 3px; border-radius: 9px;
+  }
+  .tutorial-choices .icon, .tutorial-choices .lesson-action { display: none; }
+  .lesson-name { font-size: 13px; }
+  .tutorial-player video { border-radius: 12px; }
+}

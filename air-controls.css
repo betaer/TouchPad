@@ -1,0 +1,81 @@
+.device-stage:has(#air-device:not([hidden])) { position: relative; padding: 40px 0 12px; }
+.air {
+  width: min(100%, 364px); padding: 6px 15px;
+  display: grid; align-content: center; justify-items: stretch;
+}
+.air-header { text-align: center; }
+.air-header h2 { font-size: 20px; font-weight: 690; letter-spacing: -.035em; margin: 0 0 11px; }
+.air-modes, .air-tools, .air-command-row { display: flex; justify-content: center; gap: 4px; }
+.air-modes {
+  width: fit-content; max-width: 100%; margin: auto; padding: 3px;
+  border: 1px solid #d4e0e0; border-radius: 30px; background: #dde8e899;
+}
+.air-modes button, .air-tools button, .air-command-row button, .air-chip, .air-ear {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  padding: 6px 10px; border: 0; border-radius: 20px; background: transparent; color: #46605f;
+  font-size: 12px; line-height: 1.35; font-weight: 600; white-space: nowrap;
+}
+.air-modes button[aria-pressed="true"] {
+  color: #134f47; background: #fff; box-shadow: 0 1px 4px #38544f23;
+}
+.air-pad { position: relative; width: 100%; height: clamp(215px, 26vw, 292px); outline-offset: -3px; cursor: grab; }
+.air-pad:active { cursor: grabbing; }
+.air-pad[data-usage="remote"] { cursor: crosshair; }
+.air-pad[data-usage="remote"][aria-disabled="true"] { cursor: default; }
+.air-pad canvas, .air-pad img {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+  pointer-events: none; object-fit: contain;
+}
+.air-pad canvas, .air-pad img { filter: drop-shadow(0 10px 9px #34565d20); }
+.air-hint { display: block; min-height: 17px; text-align: center; font-size: 11px; color: #526968; }
+.air-motion-guide { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 58px; }
+.air-motion-copy { min-width: 0; }
+.air-stick-title { display: block; margin-bottom: 3px; color: #284e47; font-size: 12px; font-weight: 650; }
+#air-steering[hidden] + .air-motion-copy .air-stick-title { display: none; }
+#air-steering:not([hidden]) + .air-motion-copy { max-width: 190px; }
+#air-steering:not([hidden]) + .air-motion-copy .air-hint { text-align: left; }
+.air-tools { padding: 9px 0 14px; }
+.air-tools button, .air-command-row button {
+  background: #fbfdfce8; border: 1px solid #d6e2e1; min-height: 30px;
+}
+.air-tools .icon { width: 14px; height: 14px; }
+.air-settings, .air-remote {
+  padding: 3px 14px; border: 1px solid #d6e2e1; border-radius: 16px; background: #f7faf9dc;
+}
+.air-setting, .air-connect {
+  display: flex; align-items: center; justify-content: space-between; gap: 9px; min-height: 43px;
+  font-size: 12px; font-weight: 600; color: #374f50;
+}
+.air-setting + .air-setting { border-top: 1px solid #dee7e5; }
+.air-chip { background: #ddefe9; color: #146659; }
+.air-ears { display: inline-flex; gap: 5px; }
+.air-ear { gap: 5px; padding: 4px 8px 4px 4px; background: #e5efec; }
+.air-ear b {
+  display: grid; place-items: center; width: 19px; height: 19px; border-radius: 50%;
+  background: white; color: #536766; font-weight: 650; font-size: 10px;
+}
+.air-ear[aria-pressed="false"] { background: #e5e9eb; color: #536167; }
+.air-remote { margin-top: 12px; }
+.air-connect { flex-wrap: wrap; justify-content: center; gap: 4px 8px; min-height: 40px; padding: 4px 0; text-align: center; }
+.air-connect p { margin: 0; font-size: 12px; font-weight: 550; }
+.air-commands { border-top: 1px solid #dce6e4; padding: 8px 0; }
+.air-command-row { gap: 5px; flex-wrap: wrap; }
+.air-command-row button { padding-inline: 9px; }
+.air-command-row button[aria-pressed="true"] { background: #d4ebe3; color: #13594d; }
+.air-twist { min-height: 32px; justify-content: center; gap: 7px; font-size: 11px; }
+.air-twist input { width: min(54%, 130px); accent-color: #508c80; }
+.air-options { justify-self: center; margin-top: 10px; text-align: center; }
+.air-options summary {
+  width: fit-content; margin: auto; padding: 4px 8px; color: #536a68;
+  font-size: 11px; font-weight: 600; cursor: pointer;
+}
+.air-options .air-modes { margin-top: 5px; }
+.air button:hover:not(:disabled):not([aria-pressed="true"]) { background-color: #e3efeb; }
+@media (max-width: 980px) {
+  .air { padding-inline: 10px; }
+  .air-modes { gap: 1px; }
+  .air-modes button { padding-inline: 8px; }
+}
+@media (max-width: 690px) {
+  .air-pad { height: 244px; }
+}
